@@ -1,0 +1,29 @@
+name: Simple CI/CD Pipeline
+
+on: [push]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get code
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: echo "Building the app..."
+
+      - name: Test
+        run: |
+          if grep -Fq -e '<h1<' -e '$' -e '*' index.html; then
+            echo "Test FAILED: found a forbidden string"
+            exit 1
+          else
+            echo "Test PASSED"
+          fi
+
+  deploy:
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploying to production..."
